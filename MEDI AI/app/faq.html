@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ | MediBot Ai</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+        background: #f8fbff;
+        color: #0f172a;
+      }
+      .page-shell {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 24px 18px 40px;
+      }
+      .page-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+        justify-content: space-between;
+        margin-bottom: 28px;
+      }
+      .page-header h1 {
+        margin: 0;
+        font-size: 2.2rem;
+      }
+      .page-header p {
+        margin: 6px 0 0;
+        color: #475569;
+        max-width: 760px;
+      }
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 18px;
+        background: #1d4ed8;
+        color: white;
+        text-decoration: none;
+        border-radius: 18px;
+        font-weight: 600;
+      }
+      .faq-list {
+        display: grid;
+        gap: 16px;
+      }
+      .faq-item {
+        background: white;
+        border-radius: 18px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+        overflow: hidden;
+      }
+      .faq-question {
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        background: white;
+        border: none;
+        width: 100%;
+        text-align: left;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #0f172a;
+      }
+      .faq-question:hover {
+        background: #f8fbff;
+      }
+      .faq-question .arrow {
+        display: inline-block;
+        transition: transform 0.3s ease;
+      }
+      .faq-question.active .arrow {
+        transform: rotate(180deg);
+      }
+      .faq-answer {
+        display: none;
+        padding: 0 20px 20px;
+        color: #475569;
+        line-height: 1.6;
+      }
+      .faq-answer.active {
+        display: block;
+      }
+      .search-box {
+        margin-bottom: 28px;
+        display: flex;
+        gap: 12px;
+      }
+      .search-box input {
+        flex: 1;
+        padding: 14px 16px;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        font-size: 1rem;
+        background: white;
+      }
+      .search-box button {
+        padding: 14px 24px;
+        border: none;
+        border-radius: 12px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .search-box {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="page-header">
+        <div>
+          <h1>Frequently Asked Questions</h1>
+          <p>Find quick answers to common questions about using MediBot.</p>
+        </div>
+        <a class="back-link" href="./index.html">← Back to MediBot</a>
+      </header>
+
+      <div class="search-box">
+        <input id="faqSearch" type="text" placeholder="Search questions..." />
+        <button id="faqSearchBtn" type="button">Search</button>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>What is MediBot and how does it work?</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="faq-answer">
+            MediBot is an AI-powered healthcare assistant that provides medical guidance based on your symptoms and questions. It uses advanced language models to give accurate, personalized health advice. Simply type your health concern and MediBot will provide instant guidance.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Is MediBot a replacement for a doctor?</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="faq-answer">
+            No, MediBot is not a replacement for professional medical advice. Always consult a licensed healthcare provider for diagnosis, treatment plans, and serious health concerns. MediBot is designed to provide general health information and guidance.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How do I save my chat history?</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="faq-answer">
+            Your chat history is automatically saved to your browser's local storage. You can view your recent conversations in the "Chat History" panel on the dashboard. Conversations are saved for up to 20 interactions.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How do I add and manage medications?</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="faq-answer">
+            Use the "Medication Reminders" section on the dashboard to add medications. Enter the medicine name, time, and dosage. You'll be able to view all your medications and remove them as needed. Set reminders to never miss a dose.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>What health metrics can I track?</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="faq-answer">
+            MediBot lets you track weight, blood pressure, and glucose levels. Use the "Health Metrics" section to log your vital signs. This data is saved locally and helps you monitor your health trends over time.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How do I find nearby hospitals and clinics?</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="faq-answer">
+            Click the "Find nearby health centers" link in the header to access the interactive hospital map. The map shows nearby hospitals, medical centers, and clinics with details about their services.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Is my personal health data safe?</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="faq-answer">
+            Your health data is stored securely in your browser's local storage. MediBot does not send your personal health information to external servers. Your privacy and data security are our top priorities.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Can I export my health data?</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="faq-answer">
+            Yes, you can export your profile, health metrics, and chat history. Use the export feature to download your data as a PDF or text file. This is useful for sharing with healthcare providers.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const faqItems = document.querySelectorAll('.faq-item');
+      const faqSearch = document.getElementById('faqSearch');
+      const faqSearchBtn = document.getElementById('faqSearchBtn');
+
+      faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+
+        question.addEventListener('click', () => {
+          question.classList.toggle('active');
+          answer.classList.toggle('active');
+        });
+      });
+
+      faqSearchBtn.addEventListener('click', () => {
+        const query = faqSearch.value.toLowerCase();
+        faqItems.forEach(item => {
+          const questionText = item.querySelector('.faq-question span:first-child').textContent.toLowerCase();
+          const answerText = item.querySelector('.faq-answer').textContent.toLowerCase();
+          const match = questionText.includes(query) || answerText.includes(query);
+          item.style.display = match || query === '' ? '' : 'none';
+        });
+      });
+
+      faqSearch.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') faqSearchBtn.click();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Medibot Ai </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="./styles.css?v=9" />
+    <link rel="icon" type="image/png" href="./assets/logo.jpg" />
+    <link rel="icon" type="/png" href="./doc.jpg" />
+    <style>
+      body {
+        margin: 0;
+        padding: 0 0 30px;
+        min-height: 100vh;
+        font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+        color: #0f172a;
+        background: radial-gradient(circle at top, #eef6ff 0%, #f7fbff 40%, #eef2ff 100%);
+        overflow-x: hidden;
+      
+      }
+
+      .logo-container {
+        text-align: center;
+        padding: 30px 0 0;
+      }
+      .brand-panel {
+        width: 90%;
+        max-width: 1000px;
+        margin: 24px auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        padding: 18px 20px;
+        border-radius: 28px;
+        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+      }
+
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .brand-logo {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid rgba(37, 99, 235, 0.24);
+        box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
+      }
+
+      .brand-copy {
+        display: grid;
+        gap: 6px;
+      }
+
+      .brand-copy strong {
+        font-size: 1.75rem;
+        color: #0f172a;
+      }
+
+      .brand-copy span {
+        font-size: 1rem;
+        color: #475569;
+      }
+
+      .location-link {
+        margin-left: auto;
+        padding: 12px 18px;
+        border-radius: 18px;
+        background: #1d4ed8;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        box-shadow: 0 10px 24px rgba(29, 78, 216, 0.18);
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+
+      .location-link:hover,
+      .location-link:focus-visible {
+        background: #2563eb;
+        transform: translateY(-1px);
+      }
+
+      .onboarding-panel {
+        width: 90%;
+        max-width: 1000px;
+        margin: 16px auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .onboarding-card {
+        background: #ffffff;
+        border-radius: 20px;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        padding: 18px 20px;
+        box-shadow: 0 16px 30px rgba(15, 23, 42, 0.06);
+      }
+
+      .onboarding-card strong {
+        display: block;
+        margin-bottom: 8px;
+        color: #0f172a;
+        font-size: 1rem;
+      }
+
+      .onboarding-card p {
+        margin: 0;
+        color: #475569;
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      .chat-box {
+        width: 90%;
+        max-width: 1000px;
+        margin: 0 auto;
+        border-radius: 22px;
+        display: flex;
+        flex-direction: column;
+        min-height: 420px;
+        background: #ffffff;
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      }
+
+      .chat-box-header {
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        color: white;
+        padding: 18px 20px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 1.18rem;
+        border-radius: 22px 22px 0 0;
+        box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.18);
+      }
+
+      .chat-status {
+        width: 100%;
+        padding: 12px 18px;
+        background: rgba(59, 130, 246, 0.1);
+        color: #1e40af;
+        font-size: 0.95rem;
+        border-radius: 0 0 18px 18px;
+        border: 1px solid rgba(59, 130, 246, 0.16);
+      }
+
+      .chat-box-body {
+        flex: 1;
+        padding: 22px;
+        overflow-y: auto;
+        background: #f8fbff;
+      }
+
+      .chat-box-body .response.user {
+        justify-content: flex-end;
+      }
+      .chat-box-body .response.user p {
+        background: #e2e8f0;
+        color: #0f172a;
+        border-radius: 18px;
+        padding: 14px 18px;
+        max-width: 82%;
+        margin-left: auto;
+      }
+      .chat-box-body .response.bot p {
+        background: #2563eb;
+        color: white;
+        border-radius: 18px;
+        padding: 14px 18px;
+        max-width: 82%;
+      }
+
+      .chat-box-footer {
+        display: flex;
+        border-top: 1px solid #e2e8f0;
+        padding: 16px;
+      }
+
+      .chat-box-footer input {
+        flex: 1;
+        padding: 14px 16px;
+        border: 1px solid #d1d9e5;
+        border-radius: 16px;
+        outline: none;
+        font-size: 1rem;
+        color: #0f172a;
+        background: #f8fbff;
+      }
+
+      .chat-box-footer button {
+        margin-left: 12px;
+        padding: 14px 22px;
+        background: #1d4ed8;
+        color: white;
+        border: none;
+        border-radius: 16px;
+        cursor: pointer;
+        font-size: 1rem;
+        box-shadow: 0 10px 18px rgba(29, 78, 216, 0.18);
+      }
+      .chat-box-footer button:focus-visible {
+        outline: 4px solid rgba(59, 130, 246, 0.8);
+        outline-offset: 4px;
+      }
+
+      .response {
+        margin: 10px 0;
+        display: flex;
+        align-items: center;
+      }
+
+      .response img {
+        border-radius: 50%;
+        margin-right: 10px;
+      }
+
+      .codingnexus {
+        text-align: center;
+        font-size: 14px;
+        margin: 28px 0 10px 0;
+        color: #475569;
+      }
+
+      .codingnexus a {
+        text-decoration: none;
+        color: #0078d7;
+      }
+
+      .dashboard-panel {
+        width: 90%;
+        max-width: 1000px;
+        margin: 0 auto 24px;
+        padding: 24px;
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      }
+
+      .panel-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .panel-card {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #ffffff;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 18px;
+        padding: 16px 18px;
+        flex: 1;
+        min-width: 220px;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+      }
+
+      .user-profile-card {
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+
+      .user-profile-card img {
+        width: 72px;
+        height: 72px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid #0078d7;
+      }
+
+      .user-profile-card .profile-details {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .user-profile-card .profile-details strong {
+        font-size: 1rem;
+      }
+
+      .user-profile-card .profile-details span {
+        color: #64748b;
+      }
+
+      .profile-greeting-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        border: 1px solid rgba(96, 165, 250, 0.28);
+        border-radius: 18px;
+        padding: 16px 18px;
+        flex: 1 1 260px;
+        min-width: 260px;
+      }
+
+      .profile-greeting-card img {
+        width: 46px;
+        height: 46px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid #0078d7;
+      }
+
+      .profile-greeting-card .greeting-message {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .profile-greeting-card .greeting-message strong {
+        font-size: 1rem;
+      }
+
+      .profile-greeting-card .greeting-message span {
+        color: #64748b;
+        font-size: 0.92rem;
+      }
+
+      .panel-card.full {
+        flex: 2 1 100%;
+      }
+
+      .panel-card.logout-card {
+        flex: 1 1 45%;
+        justify-content: space-between;
+        min-width: 260px;
+      }
+
+      .panel-card.logout-card button {
+        width: 100%;
+        margin-left: 12px;
+      }
+
+      .panel-card label {
+        flex: 1;
+        font-size: 0.95rem;
+        color: #334155;
+      }
+
+      .panel-card select,
+      .panel-card input {
+        flex: 1;
+        border: 1px solid #cbd5e1;
+        border-radius: 14px;
+        padding: 12px 14px;
+        font-size: 0.95rem;
+        background: #f8fbff;
+      }
+
+      .panel-card input[type="range"] {
+        width: 100%;
+        appearance: none;
+        height: 6px;
+        background: #d1d9e5;
+        border-radius: 999px;
+        outline: none;
+      }
+
+      .panel-card input[type="range"]::-webkit-slider-thumb {
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #0078d7;
+        cursor: pointer;
+      }
+
+      .panel-card button {
+        padding: 12px 18px;
+        border: none;
+        border-radius: 14px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+        font-weight: 700;
+        transition: transform 0.2s ease, background-color 0.2s ease;
+      }
+
+      .panel-card button.secondary {
+        background: #334155;
+      }
+
+      .panel-summary {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .panel-summary .summary-card {
+        background: white;
+        border-radius: 14px;
+        border: 1px solid #dde4ef;
+        padding: 16px;
+      }
+
+      .profile-summary strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .auth-section {
+        width: 90%;
+        max-width: 560px;
+        margin: 24px auto;
+        background: white;
+        border: 1px solid #dde4ef;
+        border-radius: 18px;
+        box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+        padding: 24px;
+      }
+
+      .auth-card {
+        display: grid;
+        gap: 14px;
+      }
+
+      .auth-card label {
+        font-weight: 700;
+        color: #1f2937;
+      }
+
+      .auth-card input {
+        width: 100%;
+        border: 1px solid #d1d9e5;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 0.95rem;
+        color: #0f172a;
+      }
+
+      .auth-card button {
+        padding: 14px 16px;
+        border: none;
+        border-radius: 14px;
+        background: #0078d7;
+        color: white;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .auth-switch {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .auth-switch button {
+        border: none;
+        background: none;
+        cursor: pointer;
+        color: #0078d7;
+        font-weight: 700;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .history-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .history-item {
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #eff4ff;
+        color: #1f2937;
+        font-size: 0.95rem;
+      }
+
+      .theme-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #0078d7;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 0.9rem;
+      }
+
+      /* ===== Slider Styles ===== */
+      .video-slider {
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+        background: #0084ff;
+        padding: 10px 0;
+      }
+
+      .video-track {
+        display: flex;
+        width: 400%;
+        animation: slide 20s linear infinite;
+      }
+
+      .video-track video {
+        width: 25%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .testimonials-section {
+        width: 90%;
+        max-width: 1000px;
+        margin: 24px auto;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 18px;
+      }
+
+      .testimonial-panel,
+      .message-panel {
+        background: #ffffff;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 22px;
+        padding: 26px;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+      }
+
+      .testimonial-panel {
+        padding: 20px;
+      }
+
+      .message-panel {
+        padding: 20px;
+      }
+
+      .testimonial-panel h2,
+      .message-panel h2 {
+        margin-top: 0;
+        color: #0f172a;
+      }
+
+      .testimonial-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .testimonial-card {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        padding: 14px;
+        border-radius: 14px;
+        border: 1px solid #e2e8f0;
+        background: #f8fbff;
+      }
+
+      .testimonial-card img {
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+        object-fit: cover;
+      }
+
+      .testimonial-content {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .testimonial-content strong {
+        color: #0f172a;
+        font-size: 0.98rem;
+      }
+
+      .testimonial-content p {
+        margin: 0;
+        color: #475569;
+        line-height: 1.5;
+        font-size: 0.95rem;
+      }
+
+      .message-panel,
+      .message-panel form {
+        display: grid;
+        gap: 16px;
+      }
+
+      .message-panel label {
+        font-weight: 600;
+        color: #334155;
+      }
+
+      .message-panel input,
+      .message-panel textarea {
+        width: 100%;
+        border: 1px solid #cbd5e1;
+        border-radius: 18px;
+        padding: 14px 16px;
+        font-size: 0.95rem;
+        color: #0f172a;
+        background: #f8fbff;
+      }
+
+      .contact-status {
+        min-height: 24px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        font-size: 0.95rem;
+      }
+
+      .contact-status.contact-error {
+        background: rgba(248, 113, 113, 0.16);
+        border: 1px solid rgba(248, 113, 113, 0.32);
+        color: #991b1b;
+      }
+
+      .contact-status.contact-success {
+        background: rgba(16, 185, 129, 0.16);
+        border: 1px solid rgba(16, 185, 129, 0.32);
+        color: #065f46;
+      }
+
+      .message-panel textarea {
+        min-height: 150px;
+        resize: vertical;
+      }
+
+      .message-panel button {
+        width: fit-content;
+        padding: 14px 24px;
+        border: none;
+        border-radius: 18px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .message-panel button:hover {
+        background: #1d4ed8;
+      }
+
+      .feature-banner {
+        width: 90%;
+        max-width: 1000px;
+        margin: 28px auto 10px;
+        padding: 18px 24px;
+        border-radius: 20px;
+        background: linear-gradient(90deg, rgba(59,130,246,0.14), rgba(37,99,235,0.08));
+        border: 1px solid rgba(37,99,235,0.16);
+        color: #1e3a8a;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .feature-banner span {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .quick-features {
+        width: 90%;
+        max-width: 1000px;
+        margin: 24px auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .feature-card {
+        background: white;
+        border-radius: 22px;
+        padding: 20px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+      }
+
+      .feature-card h3 {
+        margin: 0 0 12px 0;
+        color: #0f172a;
+        font-size: 1.1rem;
+      }
+
+      .feature-card p {
+        margin: 0 0 14px 0;
+        color: #475569;
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      .feature-card button {
+        padding: 10px 16px;
+        border: none;
+        border-radius: 14px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .feature-card button:hover {
+        background: #1d4ed8;
+      }
+
+      .editable-input {
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 0.95rem;
+        width: 100%;
+        background: #f8fbff;
+      }
+
+      .health-metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .metric-input {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .metric-input label {
+        font-weight: 600;
+        color: #334155;
+        font-size: 0.9rem;
+      }
+
+      .metric-input input {
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 10px;
+        font-size: 0.95rem;
+        background: #f8fbff;
+      }
+
+      .chat-history-list {
+        max-height: 320px;
+        overflow-y: auto;
+        border-radius: 14px;
+        background: #f8fbff;
+        padding: 12px;
+      }
+
+      .chat-history-item {
+        padding: 12px;
+        background: white;
+        border-radius: 12px;
+        margin-bottom: 8px;
+        border-left: 4px solid #2563eb;
+      }
+
+      .chat-history-item small {
+        display: block;
+        color: #64748b;
+        font-size: 0.85rem;
+        margin-top: 4px;
+      }
+
+      .symptom-tracker-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .symptom-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        background: #f8fbff;
+        border-radius: 12px;
+      }
+
+      .symptom-item input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+      }
+
+      .symptom-item label {
+        flex: 1;
+        cursor: pointer;
+        margin: 0;
+      }
+
+      @media (max-width: 860px) {
+        .quick-features {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 560px) {
+        .quick-features {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .chat-feedback {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .chat-feedback button {
+        padding: 6px 12px;
+        border: none;
+        border-radius: 8px;
+        background: rgba(229, 231, 235, 0.8);
+        color: #475569;
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+
+      .chat-feedback button:hover {
+        background: rgba(203, 213, 225, 0.8);
+      }
+
+      .chat-feedback button.active {
+        background: #2563eb;
+        color: white;
+      }
+
+      .medication-panel {
+        background: white;
+        border-radius: 22px;
+        padding: 20px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+        margin: 24px auto;
+        width: 90%;
+        max-width: 1000px;
+      }
+
+      .medication-item {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr auto;
+        gap: 12px;
+        padding: 12px;
+        background: #f8fbff;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        align-items: center;
+      }
+
+      .medication-item input {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 0.9rem;
+        background: white;
+      }
+
+      .medication-item button {
+        padding: 8px 12px;
+        border: none;
+        border-radius: 8px;
+        background: #ef4444;
+        color: white;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .metric-card {
+        background: #f8fbff;
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      .metric-card label {
+        display: block;
+        font-weight: 600;
+        color: #334155;
+        font-size: 0.85rem;
+        margin-bottom: 6px;
+      }
+
+      .metric-card input {
+        width: 100%;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 8px;
+        font-size: 0.9rem;
+        background: white;
+      }
+
+      .insurance-card {
+        background: white;
+        border-radius: 22px;
+        padding: 20px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+        margin: 24px auto;
+        width: 90%;
+        max-width: 1000px;
+      }
+
+      .insurance-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .insurance-fields input {
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 0.95rem;
+        background: #f8fbff;
+      }
+
+      .language-selector {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 100;
+        background: white;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: grid;
+        place-items: center;
+        border: 2px solid #2563eb;
+        cursor: pointer;
+      }
+
+      .language-dropdown {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #cbd5e1;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+        z-index: 101;
+      }
+
+      .language-dropdown.active {
+        display: grid;
+      }
+
+      .language-dropdown button {
+        padding: 10px 16px;
+        border: none;
+        background: none;
+        cursor: pointer;
+        text-align: left;
+        font-size: 0.95rem;
+      }
+
+      .language-dropdown button:hover {
+        background: #f8fbff;
+      }
+
+      .auth-section {
+        width: min(580px, 90%);
+        margin: 32px auto;
+        background: #ffffff;
+        border-radius: 28px;
+        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+        padding: 32px;
+      }
+
+      .auth-card {
+        display: grid;
+        gap: 18px;
+      }
+
+      .auth-card h2 {
+        margin: 0;
+        font-size: 1.7rem;
+        color: #0f172a;
+      }
+
+      .auth-card p {
+        margin: 0;
+        color: #475569;
+      }
+
+      .auth-card label {
+        color: #334155;
+        font-weight: 600;
+      }
+
+      .auth-card input {
+        border: 1px solid #cbd5e1;
+        border-radius: 16px;
+        padding: 14px 16px;
+        font-size: 1rem;
+        background: #f8fbff;
+      }
+
+      .auth-card button {
+        width: fit-content;
+        padding: 14px 24px;
+        border-radius: 18px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .auth-card button:hover {
+        background: #1d4ed8;
+      }
+
+      .auth-card input:focus,
+      .auth-card button:focus,
+      .panel-card select:focus,
+      .panel-card input:focus,
+      .chat-box-footer input:focus,
+      .chat-box-footer button:focus,
+      .auth-actions button:focus,
+      .auth-actions a:focus {
+        outline: 3px solid rgba(37, 99, 235, 0.6);
+        outline-offset: 3px;
+      }
+
+      .auth-switch {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        color: #64748b;
+      }
+
+      .auth-switch button {
+        color: #2563eb;
+        background: none;
+        border: none;
+        padding: 0;
+        font-size: 0.96rem;
+        cursor: pointer;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      @keyframes slide {
+        0% {
+          transform: translateX(0);
+        }
+        20% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-25%);
+        }
+        45% {
+          transform: translateX(-25%);
+        }
+        50% {
+          transform: translateX(-50%);
+        }
+        70% {
+          transform: translateX(-50%);
+        }
+        75% {
+          transform: translateX(-75%);
+        }
+        95% {
+          transform: translateX(-75%);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      @media (max-width: 1024px) {
+        .brand-panel,
+        .onboarding-panel,
+        .dashboard-panel,
+        .chat-box,
+        .testimonials-section,
+        .feature-banner,
+        .site-footer {
+          width: 100%;
+          max-width: 100%;
+          margin-left: 0;
+          margin-right: 0;
+          border-radius: 24px;
+        }
+
+        .brand-panel {
+          padding: 16px 18px;
+          position: sticky;
+          top: 8px;
+        }
+
+        .onboarding-panel {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 768px) {
+        .brand-panel {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 14px;
+          padding: 16px;
+        }
+
+        .onboarding-panel {
+          grid-template-columns: 1fr;
+        }
+
+        .panel-row {
+          flex-direction: column;
+          gap: 16px;
+        }
+
+        .chat-box {
+          min-height: auto;
+        }
+
+        .testimonials-section {
+          grid-template-columns: 1fr;
+        }
+
+        .feature-banner {
+          padding: 16px;
+        }
+
+        .message-panel {
+          padding: 20px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .brand-logo {
+          width: 78px;
+          height: 78px;
+        }
+
+        .brand-copy strong {
+          font-size: 1.35rem;
+        }
+
+        .chat-box-footer {
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .chat-box-footer button {
+          width: 100%;
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <form id="mainForm">
+      <h1 class="sr-only">MediBot Ai</h1>
+      <div id="authSection" class="auth-section">
+        <div class="auth-card" id="loginCard">
+          <h2 id="authHeading">Sign In to MediBot</h2>
+          <p>Use your registered email and password to continue.</p>
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email" placeholder="name@example.com" />
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="Enter your password" />
+          <div id="loginMessage" role="status" aria-live="polite" style="color:#dc2626; display:none;"></div>
+          <button id="loginButton" type="button">Log In</button>
+          <div class="auth-switch">
+            <span>Need an account?</span>
+            <button id="switchToRegister" type="button" aria-controls="registerCard">Register now</button>
+          </div>
+        </div>
+        <div class="auth-card hidden" id="registerCard">
+          <h2>Create your MediBot account</h2>
+          <p>Register to save your chat history and settings.</p>
+          <label for="registerName">Full name</label>
+          <input id="registerName" type="text" placeholder="Your name" />
+          <label for="registerEmail">Email address</label>
+          <input id="registerEmail" type="email" placeholder="name@example.com" />
+          <label for="registerPassword">Password</label>
+          <input id="registerPassword" type="password" placeholder="Create a password" />
+          <label for="registerConfirmPassword">Confirm password</label>
+          <input id="registerConfirmPassword" type="password" placeholder="Confirm your password" />
+          <div id="registerMessage" role="status" aria-live="polite" style="color:#dc2626; display:none;"></div>
+          <button id="registerButton" type="button">Register</button>
+          <div class="auth-switch">
+            <span>Already registered?</span>
+            <button id="switchToLogin" type="button" aria-controls="loginCard">Sign in</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="appSection" class="hidden">
+        <span class="sr-only" id="dashboardHeading">MediBot Dashboard</span>
+ 
+    <div class="brand-panel">
+      <a href="index.html" class="brand-link">
+        <img src="./assets/logo.jpg" alt="MediBot logo" class="brand-logo" />
+        <div class="brand-copy">
+          <strong>MediBot Ai</strong>
+          <span>Your personal healthcare assistant</span>
+        </div>
+      </a>
+      <a href="./location.html" class="location-link" aria-label="Find nearby hospital locations">Find nearby health centers</a>
+      <a href="./appointments.html" class="location-link" aria-label="Book an appointment">Book Appointment</a>
+      <a href="./faq.html" class="location-link" aria-label="FAQ">FAQ</a>
+    </div>
+
+    <div class="language-selector" id="languageToggle">
+      🌐
+      <div class="language-dropdown" id="languageDropdown">
+        <button data-lang="en">English</button>
+        <button data-lang="es">Español</button>
+        <button data-lang="fr">Français</button>
+        <button data-lang="de">Deutsch</button>
+      </div>
+    </div>
+
+    <div class="dashboard-panel">
+      <div class="panel-row">
+        <div class="panel-card user-profile-card">
+          <img src="./assets/userProfile.png" alt="User profile" />
+          <div class="profile-details">
+            <strong>Wencilyn Garnica</strong>
+            <span>Professional Medical Assistant</span>
+          </div>
+        </div>
+        <div class="profile-greeting-card">
+          <img id="greetingIcon" src="./assets/sun.gif" alt="Greeting icon" />
+          <div class="greeting-message">
+            <strong id="greetingText">Welcome to Medibot Ai</strong>
+            <span id="greetingSubtitle">Personalized care is ready for you.</span>
+          </div>
+        </div>
+        <div class="panel-card logout-card">
+          <label>Session</label>
+          <button id="logoutButton" class="secondary" type="button">Log out</button>
+        </div>
+        <div class="panel-card">
+          <label for="fontSelect">Font</label>
+          <select id="fontSelect">
+            <option value="Arial, sans-serif">Arial</option>
+            <option value="Roboto, sans-serif">Roboto</option>
+            <option value="'Segoe UI', sans-serif">Segoe UI</option>
+            <option value="'Open Sans', sans-serif">Open Sans</option>
+          </select>
+        </div>
+        <div class="panel-card">
+          <label for="fontSizeSlider">Font size</label>
+          <div style="display:flex; align-items:center; gap:10px; width:100%;">
+            <input id="fontSizeSlider" type="range" min="12" max="24" step="1" value="16" />
+            <span id="fontSizeValue">16px</span>
+          </div>
+        </div>
+        <div class="panel-card">
+          <label for="darkModeToggle">Dark mode</label>
+          <button id="darkModeToggle" type="button">Toggle theme</button>
+        </div>
+        <div class="panel-card">
+          <label for="musicToggle">Background music</label>
+          <button id="musicToggle" type="button">Turn music on</button>
+        </div>
+        <div class="panel-card full">
+          <label for="apiEndpoint">API endpoint</label>
+          <input id="apiEndpoint" type="text" value="http://localhost:3000/api/chat" />
+          <button id="saveApi" type="button">Save</button>
+        </div>
+      </div>
+      <div class="panel-summary">
+        <div class="summary-card profile-summary">
+          <strong>Developer Profile</strong>
+          <p>Name: Wencilyn Garnica</p>
+          <p>Role: Lead Developer</p>
+          <p>Status: Active</p>
+        </div>
+      </div>
+      <div class="panel-row" style="margin-top: 16px;">
+        <div class="theme-pill">Ready</div>
+      </div>
+    </div>
+
+    <div class="onboarding-panel" aria-label="How to use MediBot">
+      <div class="onboarding-card">
+        <strong>1. Start the conversation</strong>
+        <p>Type a health question or symptom description into the chat input and press Send.</p>
+      </div>
+      <div class="onboarding-card">
+        <strong>2. Get instant guidance</strong>
+        <p>MediBot replies with friendly medical advice, care tips, and next-step suggestions.</p>
+      </div>
+      <div class="onboarding-card">
+        <strong>3. Keep track of chat</strong>
+        <p>Your latest messages are saved to the dashboard history so you can review them anytime.</p>
+      </div>
+    </div>
+
+    <div class="chat-box">
+      <div class="chat-box-header" id="chatHeader">
+        Medibot Ai
+      </div>
+      <div class="chat-status" id="chatStatus" role="status" aria-live="polite">Ready for your question.</div>
+      <div style="display:flex; align-items:center; justify-content:flex-end; gap:10px; margin:10px 0 0;">
+        <label for="voiceGenderSelect" style="color: #334155; font-weight: 600; font-size: 0.95rem; margin: 0;">Voice:</label>
+        <select id="voiceGenderSelect" style="padding: 10px 12px; border-radius: 14px; border: 1px solid #cbd5e1; background: white; color: #0f172a; font-size: 0.95rem;">
+          <option value="female">Female voice</option>
+          <option value="male">Male voice</option>
+        </select>
+        <button id="toggleSpeechBtn" type="button" style="padding: 10px 16px; border-radius: 14px; background: #2563eb; color: white; border: none; cursor: pointer; font-size: 0.95rem;">TTS On</button>
+      </div>
+      <div class="chat-box-body" id="chatBody" role="log" aria-live="polite" aria-atomic="false">
+        <div class="response">
+          <p>
+            <img
+              src="./assets/logo.jpg"
+              border-radius="90px"
+              height="50px"
+              width="70px"
+              alt=""
+            />
+            An apple a day, keeps the doctor away. I'm your medical assistant,
+            How are you today?
+          </p>
+        </div>
+      </div>
+      <div class="chat-box-footer">
+          <label class="sr-only" for="chatInput">Ask a question</label>
+          <input id="chatInput" type="text" placeholder="Ask a question..." />
+          <button type="button" aria-label="Send message">🔍</button>
+      </div>
+    </div>
+
+    <div class="quick-features">
+      <div class="feature-card">
+        <h3>📋 Chat History</h3>
+        <p>Your recent conversations are saved automatically.</p>
+        <div class="chat-history-list" id="chatHistoryPanel">
+          <div style="color: #64748b; font-size: 0.9rem;">Chat history will appear here...</div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3>👤 Patient Profile</h3>
+        <p>Edit your medical information.</p>
+        <div style="display: grid; gap: 10px;">
+          <div>
+            <label style="color: #334155; font-weight: 600; font-size: 0.9rem;">Blood Type</label>
+            <input id="bloodType" class="editable-input" type="text" placeholder="O+, A-, etc." />
+          </div>
+          <div>
+            <label style="color: #334155; font-weight: 600; font-size: 0.9rem;">Allergies</label>
+            <input id="allergies" class="editable-input" type="text" placeholder="e.g., Penicillin" />
+          </div>
+          <button id="saveProfileBtn" type="button">Save Info</button>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3>🏥 Symptom Tracker</h3>
+        <p>Log your health symptoms.</p>
+        <div class="symptom-tracker-list" id="symptomList">
+          <div class="symptom-item">
+            <input type="checkbox" id="symptom-fever" />
+            <label for="symptom-fever">Fever</label>
+          </div>
+          <div class="symptom-item">
+            <input type="checkbox" id="symptom-cough" />
+            <label for="symptom-cough">Cough</label>
+          </div>
+          <div class="symptom-item">
+            <input type="checkbox" id="symptom-headache" />
+            <label for="symptom-headache">Headache</label>
+          </div>
+        </div>
+        <button id="logSymptomsBtn" type="button" style="margin-top: 12px; width: 100%;">Log Symptoms</button>
+      </div>
+    </div>
+
+    <div class="medication-panel">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+        <div>
+          <h2>💊 Medication Reminders</h2>
+          <p style="color: #475569; margin: 8px 0 0;">Set reminders for your medications.</p>
+        </div>
+        <button id="enableNotificationsBtn" type="button" style="padding: 10px 16px; border-radius: 8px; background: #1d4ed8; color: white; border: none; cursor: pointer; font-weight: 600;">Enable Notifications</button>
+      </div>
+      <div id="notificationStatus" style="padding: 12px; background: #fef3c7; border-radius: 8px; color: #7c2d12; margin-bottom: 16px; display: none; font-size: 0.9rem;">
+        ⏰ Notifications are enabled. You'll receive alerts at medication times.
+      </div>
+      <div id="medicationList"></div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 12px; margin-top: 16px;">
+        <input id="medName" type="text" placeholder="Medicine name" />
+        <input id="medTime" type="time" />
+        <input id="medDosage" type="text" placeholder="Dosage (e.g., 2 tablets)" />
+        <button id="addMedBtn" type="button">Add</button>
+      </div>
+    </div>
+
+    <div class="medication-panel">
+      <h2>❤️ Health Metrics</h2>
+      <p style="color: #475569; margin-bottom: 16px;">Track your vital signs.</p>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <label>Weight (kg)</label>
+          <input id="weight" type="number" placeholder="70" />
+        </div>
+        <div class="metric-card">
+          <label>Blood Pressure (mmHg)</label>
+          <input id="bloodPressure" type="text" placeholder="120/80" />
+        </div>
+        <div class="metric-card">
+          <label>Glucose (mg/dL)</label>
+          <input id="glucose" type="number" placeholder="100" />
+        </div>
+      </div>
+      <button id="saveMetricsBtn" type="button" style="margin-top: 16px; padding: 12px 20px;">Save Metrics</button>
+    </div>
+
+    <div class="insurance-card">
+      <h2>📄 Insurance Information</h2>
+      <p style="color: #475569; margin-bottom: 16px;">Store your insurance details.</p>
+      <div class="insurance-fields">
+        <input id="insuranceProvider" type="text" placeholder="Insurance Provider" />
+        <input id="policyNumber" type="text" placeholder="Policy Number" />
+        <input id="groupNumber" type="text" placeholder="Group Number" />
+        <input id="coverageType" type="text" placeholder="Coverage Type" />
+      </div>
+      <button id="saveInsuranceBtn" type="button" style="margin-top: 16px; padding: 12px 20px;">Save Insurance Info</button>
+    </div>
+
+    <section class="testimonials-section">
+      <div class="testimonial-panel">
+        <h2>Patient Testimonials</h2>
+        <div class="testimonial-list">
+          <div class="testimonial-card">
+            <img src="./testimony/jn79xatsspztstjxqc7bw5whms7qf7r1.webp" alt="Testimonial 1" />
+            <div class="testimonial-content">
+              <strong>Maria T.</strong>
+              <p>Medibot helped me understand my health concerns clearly and quickly. The guidance felt supportive and easy to follow.</p>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <img src="./testimony/jn7a1wjfekvgf7y3k1zxdv76gn7fr9mp.webp" alt="Testimonial 2" />
+            <div class="testimonial-content">
+              <strong>Joshua K.</strong>
+              <p>I love how fast the assistant responds. The advice was accurate and gave me confidence to take the next step.</p>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <img src="./testimony/jn710mpkktts7q3r2wnq0xt3ed7qnyqr.webp" alt="Testimonial 3" />
+            <div class="testimonial-content">
+              <strong>Alina P.</strong>
+              <p>The chat experience is smooth and the medical tips are really useful. I recommend Medibot to anyone needing quick health answers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="message-panel">
+        <h2>Message Us</h2>
+        <!-- Unified page form; contact fields are part of mainForm -->
+          <label for="contactName">Name</label>
+          <input id="contactName" type="text" placeholder="Your name" />
+          <label for="contactEmail">Email</label>
+          <input id="contactEmail" type="email" placeholder="you@example.com" />
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" placeholder="Write your question or feedback here..."></textarea>
+          <button id="contactSendButton" type="button">Send Message</button>
+          <div id="contactStatus" class="contact-status" aria-live="polite"></div>
+        <!-- /mainForm handles submission if needed -->
+      </div>
+    </section>
+    <div class="feature-banner">
+      <span>🚀 Future updates coming soon: smarter care suggestions, fast feedback, and premium health tools.</span>
+    </div>
+    <!-- 🔽 Footer with video slider -->
+    <div class="video-slider">
+      <div class="video-track">
+        <video src="./assets/Flutter - Social Media App _ Nodejs and Mysql _ Flutter Project.mp4" autoplay muted loop></video>
+        <video src="./assets/How to Make an Interior in Blender (in 9 mins).mp4" autoplay muted loop></video>
+        <video src="./assets/Modeling a low poly house _ Blender 3.4 Tutorial.mp4" autoplay muted loop></video>
+        <video src="./assets/Modern house in Blender - Full tutorial series - Part 1.mp4" autoplay muted loop></video>
+      </div>
+    </div>
+
+    <div class="codingnexus">
+      <a href="https://www.youtube.com/">Develop by: Wencilyn  Garnica</a>
+    </div>
+
+    <audio id="backgroundMusic" loop preload="auto" style="display:none;">
+      <source src="./assets/dr ai.mp3" type="audio/mpeg" />
+    </audio>
+    </div>
+    </form>
+    <script src="./main.js?v=6"></script>
+  </body>
+</html>

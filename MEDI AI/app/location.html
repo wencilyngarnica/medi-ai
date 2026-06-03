@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Health Center Map | MediBot Ai</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+        background: #f8fbff;
+        color: #0f172a;
+      }
+      .page-shell {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 24px 18px 40px;
+      }
+      .page-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+      .page-header h1 {
+        margin: 0;
+        font-size: 2rem;
+      }
+      .page-header p {
+        margin: 6px 0 0;
+        color: #475569;
+        max-width: 760px;
+      }
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 18px;
+        background: #1d4ed8;
+        color: white;
+        text-decoration: none;
+        border-radius: 18px;
+        font-weight: 600;
+      }
+      .map-card {
+        border-radius: 28px;
+        overflow: hidden;
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        background: white;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      }
+        .map-wrapper {
+          width: 100%;
+          height: 520px;
+          position: relative;
+          overflow: hidden;
+          cursor: grab;
+        }
+
+        .map-wrapper.dragging {
+          cursor: grabbing;
+        }
+
+        .static-map {
+          position: absolute;
+          left: 0;
+          top: 0;
+          min-width: 120%;
+          min-height: 100%;
+          max-height: none;
+          user-select: none;
+          -webkit-user-drag: none;
+          touch-action: none;
+          transform: translate(0px, 0px);
+        }
+      .map-label {
+        position: absolute;
+        z-index: 2;
+        width: 36px;
+        height: 36px;
+        background: #1d4ed8;
+        color: white;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.18);
+        pointer-events: none;
+      }
+      .map-label.selected {
+        background: #0ea5e9;
+        box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.26);
+      }
+      .map-instruction {
+        margin: 12px 18px 0;
+        color: #475569;
+        font-size: 0.95rem;
+      }
+      .map-legend {
+        margin: 16px 18px 20px;
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(37, 99, 235, 0.08);
+        display: grid;
+        gap: 10px;
+      }
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #0f172a;
+        font-size: 0.97rem;
+      }
+      .legend-badge {
+        width: 30px;
+        height: 30px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #2563eb;
+        color: white;
+        font-weight: 700;
+      }
+      .locations-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 20px;
+      }
+      .location-item {
+        background: white;
+        padding: 18px;
+        border-radius: 18px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+        transition: border-color 0.2s ease, background 0.2s ease;
+      }
+      .location-item.selected {
+        border-color: #2563eb;
+        background: rgba(37, 99, 235, 0.08);
+      }
+      .location-item strong {
+        display: block;
+        margin-bottom: 8px;
+        color: #0f172a;
+      }
+      .location-item span {
+        display: block;
+        color: #475569;
+        line-height: 1.5;
+      }
+      @media (max-width: 860px) {
+        .locations-list {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="page-header">
+        <div>
+          <h1>Hospital & Health Center Map</h1>
+          <p>View nearby hospitals and clinics on a static map image. Use the list below for nearby health center details.</p>
+        </div>
+        <a class="back-link" href="./index.html">← Back to MediBot</a>
+      </header>
+      <section class="map-card" aria-label="Hospital locations map">
+        <div class="map-wrapper" id="mapWrapper">
+          <img src="./map.png" alt="Map of nearby hospitals and health centers" class="static-map" id="staticMap" />
+          <span class="map-label" style="left: 22%; top: 34%;" data-target="1">1</span>
+          <span class="map-label" style="left: 55%; top: 42%;" data-target="2">2</span>
+          <span class="map-label" style="left: 74%; top: 20%;" data-target="3">3</span>
+        </div>
+        <div class="map-instruction">Drag the map image to explore hospital locations. Numbers match the legend below.</div>
+        <div class="map-legend" aria-label="Map legend">
+          <div class="legend-item"><span class="legend-badge">1</span> City Health Hospital</div>
+          <div class="legend-item"><span class="legend-badge">2</span> Downtown Medical Center</div>
+          <div class="legend-item"><span class="legend-badge">3</span> Riverbank Wellness Clinic</div>
+        </div>
+      </section>
+      <section class="locations-list" aria-label="Featured health locations">
+        <div class="location-item" data-location="1">
+          <strong>City Health Hospital</strong>
+          <span>24-hour emergency care, general physicians, pharmacy, and diagnostics.</span>
+        </div>
+        <div class="location-item" data-location="2">
+          <strong>Downtown Medical Center</strong>
+          <span>Primary care, family medicine, and outpatient services close to the city core.</span>
+        </div>
+        <div class="location-item" data-location="3">
+          <strong>Riverbank Wellness Clinic</strong>
+          <span>Specialized health checks, preventive care, and community wellness programs.</span>
+        </div>
+      </section>
+    </div>
+    <script>
+      const wrapper = document.getElementById('mapWrapper');
+      const mapImage = document.getElementById('staticMap');
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+      let currentX = 0;
+      let currentY = 0;
+      let maxX = 0;
+      let maxY = 0;
+
+      function updateBounds() {
+        if (!wrapper || !mapImage) return;
+        const wrapperRect = wrapper.getBoundingClientRect();
+        const imgRect = mapImage.getBoundingClientRect();
+        maxX = Math.max(0, imgRect.width - wrapperRect.width);
+        maxY = Math.max(0, imgRect.height - wrapperRect.height);
+        currentX = Math.min(0, Math.max(currentX, -maxX));
+        currentY = Math.min(0, Math.max(currentY, -maxY));
+        setMapPosition();
+      }
+
+      function setMapPosition() {
+        if (!mapImage) return;
+        mapImage.style.transform = `translate(${currentX}px, ${currentY}px)`;
+      }
+
+      function startDrag(event) {
+        if (!wrapper || !mapImage) return;
+        isDragging = true;
+        wrapper.classList.add('dragging');
+        startX = event.clientX - currentX;
+        startY = event.clientY - currentY;
+        event.preventDefault();
+      }
+
+      function stopDrag() {
+        if (!wrapper) return;
+        isDragging = false;
+        wrapper.classList.remove('dragging');
+      }
+
+      function handleDrag(event) {
+        if (!isDragging) return;
+        currentX = event.clientX - startX;
+        currentY = event.clientY - startY;
+        currentX = Math.min(0, Math.max(currentX, -maxX));
+        currentY = Math.min(0, Math.max(currentY, -maxY));
+        setMapPosition();
+      }
+
+      if (wrapper && mapImage) {
+        wrapper.addEventListener('pointerdown', startDrag);
+        window.addEventListener('pointermove', handleDrag);
+        window.addEventListener('pointerup', stopDrag);
+        window.addEventListener('pointerleave', stopDrag);
+        mapImage.addEventListener('dragstart', (e) => e.preventDefault());
+        window.addEventListener('resize', updateBounds);
+        mapImage.addEventListener('load', updateBounds);
+
+        const locationItems = document.querySelectorAll('.location-item');
+        const mapLabels = document.querySelectorAll('.map-label');
+
+        function selectLocation(index) {
+          locationItems.forEach((item) => {
+            item.classList.toggle('selected', item.dataset.location === index);
+          });
+          mapLabels.forEach((label) => {
+            label.classList.toggle('selected', label.dataset.target === index);
+          });
+
+          const targetLabel = document.querySelector(`.map-label[data-target='${index}']`);
+          if (!targetLabel) return;
+          const wrapperRect = wrapper.getBoundingClientRect();
+          const labelRect = targetLabel.getBoundingClientRect();
+          const centerX = wrapperRect.width / 2 - (labelRect.left - wrapperRect.left + labelRect.width / 2);
+          const centerY = wrapperRect.height / 2 - (labelRect.top - wrapperRect.top + labelRect.height / 2);
+          currentX = Math.min(0, Math.max(centerX, -maxX));
+          currentY = Math.min(0, Math.max(centerY, -maxY));
+          setMapPosition();
+        }
+
+        locationItems.forEach((item) => {
+          item.addEventListener('click', () => {
+            selectLocation(item.dataset.location);
+          });
+        });
+
+        selectLocation('1');
+      }
+      updateBounds();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Appointment | MediBot Ai</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+        background: #f8fbff;
+        color: #0f172a;
+      }
+      .page-shell {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 24px 18px 40px;
+      }
+      .page-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+        justify-content: space-between;
+        margin-bottom: 28px;
+      }
+      .page-header h1 {
+        margin: 0;
+        font-size: 2.2rem;
+      }
+      .page-header p {
+        margin: 6px 0 0;
+        color: #475569;
+        max-width: 760px;
+      }
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 18px;
+        background: #1d4ed8;
+        color: white;
+        text-decoration: none;
+        border-radius: 18px;
+        font-weight: 600;
+      }
+      .appointment-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+      .form-card {
+        background: white;
+        border-radius: 22px;
+        padding: 28px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+      }
+      .form-card h2 {
+        margin: 0 0 20px 0;
+        color: #0f172a;
+      }
+      .form-group {
+        display: grid;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .form-group label {
+        font-weight: 600;
+        color: #334155;
+        font-size: 0.95rem;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 0.95rem;
+        background: #f8fbff;
+      }
+      .form-group textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+      .form-group button {
+        padding: 14px 24px;
+        border: none;
+        border-radius: 12px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .form-group button:hover {
+        background: #1d4ed8;
+      }
+      .appointments-list {
+        background: white;
+        border-radius: 22px;
+        padding: 28px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+      }
+      .appointments-list h2 {
+        margin: 0 0 20px 0;
+        color: #0f172a;
+      }
+      .appointment-item {
+        background: #f8fbff;
+        padding: 16px;
+        border-radius: 14px;
+        border-left: 4px solid #2563eb;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .appointment-item strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+      .appointment-item small {
+        color: #64748b;
+      }
+      .appointment-item button {
+        padding: 8px 14px;
+        border: none;
+        border-radius: 8px;
+        background: #ef4444;
+        color: white;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+      .no-appointments {
+        color: #64748b;
+        text-align: center;
+        padding: 20px;
+      }
+      .status-message {
+        padding: 12px 16px;
+        border-radius: 12px;
+        margin-bottom: 16px;
+        font-size: 0.95rem;
+      }
+      .status-message.success {
+        background: rgba(16, 185, 129, 0.16);
+        border: 1px solid rgba(16, 185, 129, 0.32);
+        color: #065f46;
+      }
+      .status-message.error {
+        background: rgba(248, 113, 113, 0.16);
+        border: 1px solid rgba(248, 113, 113, 0.32);
+        color: #991b1b;
+      }
+      @media (max-width: 860px) {
+        .appointment-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="page-header">
+        <div>
+          <h1>Book an Appointment</h1>
+          <p>Schedule a consultation with a healthcare provider.</p>
+        </div>
+        <a class="back-link" href="./index.html">← Back to MediBot</a>
+      </header>
+
+      <div class="appointment-grid">
+        <div class="form-card">
+          <h2>📅 New Appointment</h2>
+          <div id="statusMessage"></div>
+          <form id="appointmentForm">
+            <div class="form-group">
+              <label for="doctorName">Doctor/Clinic Name</label>
+              <input id="doctorName" type="text" placeholder="e.g., Dr. Smith, City Hospital" required />
+            </div>
+            <div class="form-group">
+              <label for="appointmentType">Appointment Type</label>
+              <select id="appointmentType" required>
+                <option value="">Select Type</option>
+                <option value="General Checkup">General Checkup</option>
+                <option value="Follow-up">Follow-up</option>
+                <option value="Lab Test">Lab Test</option>
+                <option value="Emergency">Emergency</option>
+                <option value="Consultation">Consultation</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="appointmentDate">Date</label>
+              <input id="appointmentDate" type="date" required />
+            </div>
+            <div class="form-group">
+              <label for="appointmentTime">Time</label>
+              <input id="appointmentTime" type="time" required />
+            </div>
+            <div class="form-group">
+              <label for="notes">Notes (Optional)</label>
+              <textarea id="notes" placeholder="Any special requirements or symptoms..."></textarea>
+            </div>
+            <div class="form-group">
+              <button type="submit">Book Appointment</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="appointments-list">
+          <h2>📋 Your Appointments</h2>
+          <div id="appointmentsList" class="no-appointments">No appointments scheduled yet.</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const appointmentForm = document.getElementById('appointmentForm');
+      const statusMessage = document.getElementById('statusMessage');
+      const appointmentsList = document.getElementById('appointmentsList');
+
+      function loadAppointments() {
+        const appointments = JSON.parse(localStorage.getItem('appointments') || '[]');
+        if (appointments.length === 0) {
+          appointmentsList.innerHTML = '<div class="no-appointments">No appointments scheduled yet.</div>';
+          return;
+        }
+        appointmentsList.innerHTML = appointments.map((apt, idx) => `
+          <div class="appointment-item">
+            <div>
+              <strong>${apt.doctor}</strong>
+              <small>${apt.type} • ${apt.date} at ${apt.time}</small>
+              ${apt.notes ? `<small style="display: block; margin-top: 4px;">Notes: ${apt.notes}</small>` : ''}
+            </div>
+            <button onclick="deleteAppointment(${idx})">Cancel</button>
+          </div>
+        `).join('');
+      }
+
+      window.deleteAppointment = function(idx) {
+        if (confirm('Are you sure you want to cancel this appointment?')) {
+          const appointments = JSON.parse(localStorage.getItem('appointments') || '[]');
+          appointments.splice(idx, 1);
+          localStorage.setItem('appointments', JSON.stringify(appointments));
+          loadAppointments();
+          showStatus('Appointment cancelled.', 'success');
+        }
+      };
+
+      function showStatus(message, type) {
+        statusMessage.textContent = message;
+        statusMessage.className = `status-message ${type}`;
+        setTimeout(() => {
+          statusMessage.textContent = '';
+          statusMessage.className = '';
+        }, 3000);
+      }
+
+      appointmentForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const appointment = {
+          doctor: document.getElementById('doctorName').value,
+          type: document.getElementById('appointmentType').value,
+          date: document.getElementById('appointmentDate').value,
+          time: document.getElementById('appointmentTime').value,
+          notes: document.getElementById('notes').value
+        };
+        
+        const appointments = JSON.parse(localStorage.getItem('appointments') || '[]');
+        appointments.push(appointment);
+        localStorage.setItem('appointments', JSON.stringify(appointments));
+        
+        appointmentForm.reset();
+        loadAppointments();
+        showStatus('Appointment booked successfully!', 'success');
+      });
+
+      loadAppointments();
+    </script>
+  </body>
+</html>
